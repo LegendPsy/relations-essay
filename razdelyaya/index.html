@@ -318,6 +318,54 @@ main p { margin: 0 0 1.15em; }
 #toast button { font: 500 14px/1 var(--sans); border: 0; background: none; color: #8a2f2c; padding: 10px 10px; min-height: 40px; border-radius: 8px; cursor: pointer; }
 #toast button.go { background: #8a2f2c; color: #fbf3ea; }
 
+
+/* ---------- авторская озвучка: карточка на первом экране, плеер внизу, слово под голосом ---------- */
+.voice { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin: 1.3rem 0 0; padding: 16px 16px 14px; border-radius: 12px; color: #2a241f; background-color: #fbf6ec; background-image: var(--hatch); box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 6px 18px rgba(60, 30, 20, .16); rotate: .4deg; }
+.voice .ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #8a2f2c; color: #fbf3ea; box-shadow: 0 0 0 3px rgba(201, 154, 62, .35); }
+.voice .ic svg { width: 20px; height: 20px; }
+.voice p { margin: 0; font: 400 15.5px/1.55 var(--sans); min-width: 0; }
+.voice p + p { margin-top: .45rem; color: #6a5e52; font-size: 14px; }
+.voice b { font-weight: 600; color: #2a241f; }
+.voice .wd-demo { background: rgba(200, 150, 80, .32); border-radius: 3px; padding: 0 2px; }
+.vc-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.vc-btns button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid #c4b6a0; background: transparent; color: #8a2f2c; font: 500 15px/1 var(--sans); cursor: pointer; }
+.vc-btns button.main { background: #8a2f2c; border-color: #8a2f2c; color: #fbf3ea; }
+.vc-btns button .tri { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.vc-btns button small { font: 400 13px/1 var(--sans); opacity: .75; font-variant-numeric: tabular-nums; }
+.vc-btns [hidden] { display: none; }
+.vc-btns button:focus-visible { outline: 2px solid #c99a3e; outline-offset: 2px; }
+
+.dock { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 9; width: min(34rem, calc(100vw - 20px)); translate: -50% 0; display: flex; align-items: center; gap: 6px; height: 54px; padding: 0 10px 0 7px; border-radius: 14px; color: #2a241f; background-color: #fbf6ec; background-image: var(--hatch); box-shadow: 0 8px 26px rgba(40, 20, 15, .28), 0 0 0 1px rgba(120, 80, 50, .14); font-family: var(--sans); transition: opacity .5s ease, translate .6s cubic-bezier(.2, .8, .2, 1); }
+.dock.off { opacity: 0; translate: -50% 24px; pointer-events: none; }
+.dock button { flex: none; display: grid; place-items: center; background: transparent; border: 0; color: #2a241f; cursor: pointer; font: 500 12px/1 var(--sans); -webkit-tap-highlight-color: transparent; }
+.dk-play { width: 42px; height: 42px; border-radius: 50%; background: #8a2f2c !important; color: #fbf3ea !important; box-shadow: 0 0 0 3px rgba(201, 154, 62, .3); }
+.dk-play svg { width: 16px; height: 16px; }
+.dk-skip { min-width: 40px; height: 32px; border: 1px solid #c4b6a0 !important; border-radius: 999px; padding: 0 7px; font-variant-numeric: tabular-nums; }
+.dk-time { flex: none; font: 400 12px/1 var(--sans); color: #6a5e52; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+.dk-speed { min-width: 40px; height: 32px; border: 1px solid #c4b6a0 !important; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.dock button:focus-visible, #dk-seek:focus-visible { outline: 2px solid #c99a3e; outline-offset: 1px; }
+#dk-seek { flex: 1; min-width: 40px; height: 28px; margin: 0 4px; background: transparent; -webkit-appearance: none; appearance: none; --p: 0%; cursor: pointer; }
+#dk-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #8a2f2c var(--p), #d8ccb8 var(--p)); }
+#dk-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #8a2f2c var(--p), #d8ccb8 var(--p)); }
+#dk-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #c99a3e; margin-top: -6px; border: 2px solid #fbf6ec; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+#dk-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #c99a3e; border: 2px solid #fbf6ec; }
+.dock.wait .dk-play { animation: dkwait 1.2s ease-in-out infinite; }
+@keyframes dkwait { 50% { box-shadow: 0 0 0 7px rgba(201, 154, 62, .25); } }
+@media (max-width: 380px) { .dock { gap: 4px; padding: 0 8px 0 6px; } .dk-skip { min-width: 36px; padding: 0 5px; } .dk-time { display: none; } }
+body.dock-on #toast { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px); }
+body.dock-on .end { padding-bottom: calc(5rem + 64px + env(safe-area-inset-bottom)); }
+.tofollow { position: fixed; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 66px); z-index: 9; translate: -50% 0; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #8a2f2c; color: #fbf3ea; font: 500 14px/1 var(--sans); box-shadow: 0 6px 18px rgba(40, 20, 15, .3); cursor: pointer; }
+.tofollow[hidden] { display: none; }
+
+.part p[data-p] { transition: box-shadow .6s ease; }
+.part p.now-reading { box-shadow: -14px 0 0 -11px #c99a3e; }
+.part p.tap-listen { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.w { border-radius: 3px; transition: background-color .25s ease, box-shadow .25s ease; }
+.w.w-now { background-color: var(--hl); box-shadow: 0 0 0 2px var(--hl); }
+@media (hover: hover) { .listening .part p .w:hover { background-color: rgba(200, 150, 80, .14); } }
+.part p.tapped { animation: tapflash .9s ease-out; }
+@keyframes tapflash { 0% { background-color: rgba(200, 150, 80, .2); } 100% { background-color: transparent; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
@@ -362,8 +410,19 @@ main p { margin: 0 0 1.15em; }
       <p class="lede">Почему привычка оправдывать поступки эмоциями лишает нас авторства — и как один короткий зазор между импульсом и действием меняет всё, от самоуважения до любви</p>
     </div>
   </div>
-  <p class="meta">Около 8 минут чтения</p>
+  <p class="meta">11 минут · время чтения равно длине авторской озвучки</p>
   <aside class="hello"><i class="dot" aria-hidden="true"></i><span id="hello-text">Занимайте место в зале. Почти ничего не нужно нажимать: на сцене будет идти своя погода, а вы просто читайте.</span></aside>
+  <section class="voice" id="voice" aria-label="Авторская озвучка">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg></span>
+    <div>
+      <p><b>Статью озвучил я сам.</b> Её можно читать, слушать или делать и то и другое сразу: текст подсвечивается вслед за голосом, а луч прожектора идёт за ним по залу.</p>
+      <p>Нажмите на <span class="wd-demo">любое</span> слово в тексте — озвучка продолжится с этого места.</p>
+    </div>
+    <div class="vc-btns">
+      <button type="button" class="main" id="vc-play"><span class="tri" aria-hidden="true"></span>Слушать статью <small>11:05</small></button>
+      <button type="button" id="vc-resume" hidden></button>
+    </div>
+  </section>
   <div class="cue" aria-hidden="true"></div>
 </header>
 
@@ -483,6 +542,16 @@ main p { margin: 0 0 1.15em; }
 </footer>
 </main>
 
+<div class="dock off" id="dock" role="region" aria-label="Авторская озвучка">
+  <button type="button" class="dk-play" id="dk-play" aria-label="Слушать"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5 L13.5 8 L4 13.5 Z" fill="currentColor"/><path class="i-pause" d="M3.5 2.5 H6.5 V13.5 H3.5 Z M9.5 2.5 H12.5 V13.5 H9.5 Z" fill="currentColor" style="display:none"/></svg></button>
+  <button type="button" class="dk-skip" id="dk-back" aria-label="Назад на 15 секунд">−15</button>
+  <input type="range" id="dk-seek" min="0" max="1000" value="0" step="1" aria-label="Место в записи">
+  <button type="button" class="dk-skip" id="dk-fwd" aria-label="Вперёд на 15 секунд">+15</button>
+  <span class="dk-time" id="dk-time">11:05</span>
+  <button type="button" class="dk-speed" id="dk-speed" aria-label="Скорость: обычная">1×</button>
+  <audio id="voice-audio" preload="none" src="audio/razdelyaya.mp3"></audio>
+</div>
+<button type="button" class="tofollow" id="tofollow" hidden>Вернуться к озвучке ↓</button>
 <div id="toast" class="hide" role="status"></div>
 <script>
 /* «Разделяя, создавай» — жизнь сайта. Мир: старый деревянный театр.
@@ -542,7 +611,9 @@ const ioOn = new IntersectionObserver(es => { for (const e of es) e.target.class
 $$('.x-flash, .x-fog').forEach(el => ioOn.observe(el));
 
 const paras = $$('main .part [data-p]');
+let voiceP = null; // абзац, который сейчас звучит в авторской озвучке: луч прожектора идёт за голосом
 function readingPara() {
+  if (voiceP) { const r = voiceP.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) return voiceP; }
   let best = null, bd = 1e9; const line = vh * .42;
   for (const p of paras) {
     const r = p.getBoundingClientRect();
@@ -1144,6 +1215,170 @@ function savePos(now) {
 }
 addEventListener('pagehide', () => store.set('seen', Date.now()));
 { const h = new Date().getHours(); if (h >= 22 || h < 5) $('#hello-text').textContent = 'Вечерний спектакль. Занимайте место в зале: почти ничего не нужно нажимать, просто читайте.'; }
+
+
+/* =================================================================
+   Авторская озвучка: голос ведёт подсветку слова, луч прожектора и прокрутку.
+   Нажали на слово — звучит с него. Листаете сами — страница перестаёт ехать за голосом
+   и предлагает «Вернуться к озвучке». Место в записи сохраняется само.
+   ================================================================= */
+{
+  const SYNC = {"WORD_T":[[0.5,1.22,1.9,2.4,2.68,3.04,3.58,4.1,4.88,5.32,5.46,5.92,6.28,7.16,7.9,8.04,8.32,9.58,9.86,10.7,11.04,11.38,11.98,12.14,12.36,12.62],[13.71,13.97,14.49,14.69,15.49,15.55,15.93,16.69,17.67,18.19,18.43,18.93,19.01,19.37,19.77,19.93,20.33,20.71,20.95,22.08,22.7,22.92,23.4,23.6,24.8,25.2,25.78,26.24,27.5,27.88,28.24,28.58,29.16,29.68,30.78,31.76,32.42,32.78,33.38,33.94,34.58,35.68,36.22,36.62,37.06,37.3,37.78,37.92,38.5,38.84,39.22,39.38,39.7],[40.73,40.91,41.23,41.79,42.13,42.41,43.59,44.17,45.05,45.67,45.69,46.01,46.45,46.91,47.07,47.75,47.83,48.47,48.69,48.91,49.09],[52.03,52.19,52.55,52.81,53.13,53.49,53.73,54.19,54.65,54.99,56.47,56.63,56.97,57.59,58.03,58.41,59.57,59.77,59.91,60.33,60.75,60.93],[62.53,62.95,63.15,63.43,63.97,64.11,64.65,65.01,65.4,65.79,67.07,67.35,67.55,67.93,68.19,68.81,68.99,69.35,69.93,70.31,70.83,71.37,72.49,72.87,73.23,73.65,73.77,74.28,74.79,75.31,75.63,75.91,76.11,76.73,76.93,77.75,78.71,79.23,80.09,80.73,81.21],[82.59,83.29,83.79,83.97,85.19,85.75,85.97,86.27,86.39,86.95,88.17,88.65,89.03,89.53,90.51,90.59,90.75,90.91,91.43,92.07,92.85,92.97,93.11,93.41,93.79,95.07,95.07,95.35,95.45,95.71,96.37,97.47,97.71,97.91,98.67,99.31,99.47,99.79,100.27,101.73,102.17,103.97,104.23,104.59,105.03,105.21,105.99,106.09,106.31,106.73,106.93,107.13,108.9,109.27,109.81,110.33,110.53,110.79,112.07,112.61,112.75,112.95,113.17,114.51,114.79,115.93,116.37,116.65,117.15,117.29,117.91,118.05,118.25,118.57,118.81],[123.67,125.33,125.37,125.93,126.25,126.85,127.87,127.93,128.35,128.87,130.47,130.99,131.01,131.43,132.33,132.73,133.47,133.67,133.87,134.25,135.47,135.99,136.41,136.63,136.83,137.33,138.81,138.99,139.27,139.39,139.79,139.93,140.11,142.11,142.49,142.83,143.35,143.53,144.11,144.21,144.57,145.33,145.55,146.11,146.59,146.75,147.87,148.13,148.43,149.17,149.33,149.53,150.31,150.83,151.33,152.43,152.69,152.97,153.39,154.01,154.27,155.37,155.43,155.73,156.85,156.97,157.35,158.25,158.93,160.65,161.11,161.43,162.53,162.65,162.93,163.65,163.83,164.45,164.55,165.07,166.47,167.13,167.55,168.15,168.27,168.65,169.05,169.47,169.65,169.89,170.15,170.45,170.59,170.67,170.91,171.13],[172.24,172.52,172.76,173.02,173.2,173.42,173.66,174.86,174.92,175.18,175.9,176.64,177.38,177.54,177.74,178.22,178.36,178.82,179.28,179.82,181.04,181.16,181.46,182.38,182.58,182.88,182.98,183.16,183.38,183.78,184.44,184.76,184.86,185.1,185.28,186.68,186.86,187.1,187.48,188.02,188.62,188.88,189.12,189.7,189.84,191.04,191.24,191.42,191.8,192.54,193.34,193.48,194.04,194.28,194.6,195.2,195.7,195.96,196.06,196.12,196.32,196.8,197.02,197.26,197.88,198.28,198.94,200.08,200.54,200.98,201.28],[202.71,202.91,203.53,203.67,203.79,205.41,206.25,206.63,208.25,208.37,208.63,209.99,210.23,210.63,210.77,211.13,211.37,211.65],[215.16,215.74,215.98,216.6,216.8,216.9,217.34,218.3,218.64,219.1,219.72,220.22],[221.32,221.48,221.7,221.88,222.34,222.74,222.88,224.28,224.42,224.74,225.44,225.68,225.98,226.7,227.46,227.85,228.24,228.5,228.92,230.38,230.5,231.0,231.22,232.14,232.56,232.96,233.48,235.36,236.2,236.42,236.92,238.14,238.58,239.0,239.96,240.1,240.2,240.92,241.44,241.54,241.74,242.14,243.8,244.08,245.2,245.52,246.02,246.44,246.7,246.9,247.06,247.24],[248.44,248.64,248.84,248.86,249.2,249.64,250.12,250.72,251.52,252.18,253.62,253.76,254.16,254.68,255.18,255.56,255.96,256.88,257.12,259.02,259.26,259.64,260.3],[261.66,261.86,262.06,263.62,263.92,264.18,264.34,264.6,265.04,265.14,265.5,265.68,266.58,266.72,266.9,267.16,267.48,267.68,268.12,268.28,268.48,270.24,270.78,271.4,273.38,274.08,274.34,274.76,275.16,275.44,275.9,277.54,277.76,278.06,278.22,278.68,279.04,279.66,280.64,281.12,282.14,282.58,283.06,284.68,285.0,285.14,285.38,285.66,285.94,286.12,286.42,286.66,287.94,288.2,288.76,288.9,289.34,290.42,290.42,291.14,291.3,291.54,291.78,292.46,293.26,293.5,293.84],[303.23,303.82,304.14,305.08,305.36,305.94,306.8,307.32,307.44,307.72,308.02,308.26],[309.57,310.56,311.56,312.34,313.08,313.62,314.26,314.96,316.12,316.34,316.56,317.08,317.28,318.2,319.34,319.62,319.86,320.62,321.38,321.58,322.46,322.86,323.26,323.56,323.85,324.89,325.25,325.63,325.85,327.48,328.12,328.22,328.42,328.58,328.96,329.3,329.56,329.76,329.94,330.34,330.84,331.01,331.18,332.04,332.14,332.7,332.88,333.24,333.74,334.12,335.6,335.9,336.22,336.66,338.82,339.08,340.54,340.74,341.1,342.06,342.34,343.38,344.42,344.62,345.82,346.12,346.28,346.5,346.68,347.18,347.6,347.98,348.46,348.68],[349.83,349.96,350.2,351.56,352.46,353.0,354.0,354.34,354.54,355.32,355.62,355.78,356.32,357.6,357.78,358.18,358.4,358.8,359.16,360.3,360.76,361.06,361.36,361.66,361.86,362.5,362.84,363.12,363.44,364.02,365.24,366.08,366.6,366.76,367.38,367.72,367.8,367.96,368.32,369.54,369.86,370.28,370.56,371.06,371.32,371.8,372.22,372.36,372.82,373.16,374.02,374.26,374.82,375.16,375.9,376.56],[378.64,378.86,379.0,379.18,379.5,379.86,380.76,382.28,382.68,383.0,383.32,383.7,384.12,384.44,385.78,386.0,386.16,386.32,386.5,387.0,387.22,387.46,387.76,387.88,388.06,388.7,388.88,389.28,390.86,390.98,391.48,392.1,392.3,393.08],[396.07,396.6,397.86,397.88,398.4,398.76,399.3,399.4,399.6,400.0,400.32,401.14,401.32],[402.65,403.28,403.96,404.2,404.58,405.0,405.24,405.8,406.08,406.88,407.1,407.9,408.74,408.92,409.1,409.98,410.12,410.48,410.66,411.22,411.68,411.88,412.04,413.84,414.0,414.44,414.66,415.0,415.56,415.94,417.4,417.74,417.84,418.02,418.28,418.74,419.08,420.16,420.4,420.6,420.72,421.22,421.36,421.64,421.96,422.26,422.66],[423.97,424.47,425.29,425.83,426.03,426.33,426.95,427.99,428.63,430.17,430.39,431.37,432.45,434.27,434.69,437.05,437.35,437.73,437.81,438.09,438.45,440.39,440.57,440.77,441.07,441.35,441.93,442.27,444.26,445.06,445.86,446.06,446.58,447.12,447.56,447.8,448.04,448.8,449.48,449.98,450.96,452.82,453.66,453.78,453.96,454.06,454.36,455.32,455.64,456.56,456.64,457.0,457.4,458.96,459.66,459.9,460.04,461.22,461.45,461.93,462.25,462.75,463.57,464.01,464.35,465.05,465.61],[467.01,468.39,468.97,469.19,469.57,469.99,471.37,471.67,471.97,472.35,472.41,472.49,472.71,473.27,473.67,474.39,474.81,476.53,476.67,476.91,477.45,478.27,478.87,480.49,481.07,481.51,481.85,482.31,482.45,482.69,482.89,483.25,483.51,483.69,485.13,485.37,485.75,485.97,487.29,488.03,488.53],[491.74,492.39,492.63,493.53,493.85,494.27,494.49,495.25,495.39,495.73,496.35,496.93,497.69,498.15,500.51,501.23,501.75,501.97,502.53,503.55,504.69,504.85,504.95,505.35,505.73,506.31,506.47,507.21,507.45,507.71,507.99,508.59,508.79,508.93,509.31,509.65,510.11,510.27,510.59,510.97,511.19,511.55,511.67,512.67,512.93,513.35,514.01,514.61,515.05,515.91,516.27,516.73,517.25],[518.95,519.79,520.03,520.31,520.49,520.95,521.47,522.05,522.65,523.25,525.11,525.15,525.35,526.55,527.33,527.67],[528.99,529.49,530.05,530.61,531.27,532.43,532.51,532.69,532.95,533.17,533.67,534.09,534.37,535.71,535.91,536.11,536.23,537.35,537.43,537.91,538.33,538.75,538.79,539.27,540.09,540.27,540.67,541.35,541.59,542.73,542.99,543.25,543.51,544.51,545.41,545.57,545.79,546.09,546.55,546.97,548.03,548.25,548.45,548.55,548.99,549.21,549.71,550.15,550.31,551.41,551.67,551.79,552.03,552.39,552.59,553.41,553.53,553.81,554.51,554.81,555.05,555.21,555.63,555.91,556.27,556.35,556.59,556.63,556.81,558.09,558.33,558.73,559.15,559.59,560.03,560.41,561.67,562.41,563.07,563.47,563.73,563.95],[567.48,567.62,567.88,568.84,569.4,569.94,570.18,570.48,570.68,571.54,571.74,572.26,572.4,572.84,573.26,573.64,573.69,573.74,574.26,574.76,575.0,575.3,576.28,576.48,576.98,577.1,578.32,578.8,578.98,579.22,579.74,580.26,580.56,580.76,581.46,582.34],[583.62,584.2,584.4,584.72,584.84,586.64,586.86,587.54,587.82,588.16,588.5,588.72,588.86,589.33,589.8,590.3,590.6,591.26,591.42,593.46,593.74,594.02,594.64,594.84,595.38,596.26,597.54,597.91,598.65,598.65,598.91,599.29,599.47,601.03,601.61,601.91,602.01,602.19,602.65],[606.14,606.58,607.18,607.44,607.96,608.24,608.78,608.9,610.44,610.92,612.16,612.64,613.82,614.64,615.9,616.52,616.84,617.02,618.1,618.22,618.58,619.98,620.32,620.52,620.7,621.46,621.62,622.04,623.66,623.98,624.22,624.38,625.22,625.38,625.82],[631.59,632.05,633.45,633.45,634.39,634.77,635.49,635.87,636.17,636.61,637.33,637.79,639.55,639.81,640.19,640.51,641.33,641.57,641.99,642.31,643.19,643.35,644.49,644.69,644.83,645.21,645.83,646.03,647.87,648.07,648.31,648.91,649.31,650.07,650.47,651.27],[652.46,652.88,653.16,653.94,654.46,655.34,655.78,657.01,657.53,657.79,658.53,659.15,660.75,660.95,661.19,661.65,662.09,663.69,663.83,664.27,664.69,665.23]],"PARA_T":[0.5,13.71,40.73,52.03,62.53,82.59,123.67,172.24,202.71,215.16,221.32,248.44,261.66,303.23,309.57,349.83,378.64,396.07,402.65,423.97,467.01,491.74,518.95,528.99,567.48,583.62,606.14,631.59,652.46]};
+  const DUR0 = 665.95;
+  const au = $('#voice-audio'), dock = $('#dock');
+  const els = $$('main .part p[data-p]');
+  const fmt = v => { v = Math.max(0, Math.floor(v)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
+  const DUR = () => (au.duration && isFinite(au.duration)) ? au.duration : DUR0;
+  if (au && els.length === SYNC.PARA_T.length) {
+    // каждое слово — свой кусочек со своим временем (разметка абзаца сохраняется)
+    const W_EL = [], W_T = [], W_P = [];
+    const LET = /[0-9A-Za-zА-Яа-яЁё]/, CORE = /[0-9A-Za-zА-Яа-яЁё](?:.*[0-9A-Za-zА-Яа-яЁё])?/;
+    els.forEach((e, k) => {
+      const times = SYNC.WORD_T[k] || [], nodes = [];
+      const tw = D.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) nodes.push(n);
+      const plan = [];
+      for (const node of nodes) { const re = /[^\s\/—–-]+/g; let m; while ((m = re.exec(node.data))) if (LET.test(m[0])) plan.push([node, m.index, m[0]]); }
+      if (plan.length !== times.length) { console.warn('озвучка: абзац', k, 'слов', plan.length, 'отметок', times.length); return; }
+      // режем с конца, чтобы не сбивались позиции внутри одного текстового кусочка
+      const spans = [];
+      for (let j = plan.length - 1; j >= 0; j--) {
+        const [node, idx, tok] = plan[j], c = CORE.exec(tok), a = idx + c.index, b = a + c[0].length;
+        const r = D.createRange(); r.setStart(node, a); r.setEnd(node, b);
+        const sp = D.createElement('span'); sp.className = 'w'; r.surroundContents(sp); spans[j] = sp;
+      }
+      spans.forEach((sp, j) => { W_EL.push(sp); W_T.push(times[j]); W_P.push(k); });
+      e.classList.add('tap-listen');
+    });
+    const idxAt = (arr, t) => { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (arr[mid] <= t + .03) { r = mid; lo = mid + 1; } else hi = mid - 1; } return r; };
+    const paraAt = t => Math.max(0, idxAt(SYNC.PARA_T, t));
+
+    // ---- плеер ----
+    const playB = $('#dk-play'), seek = $('#dk-seek'), timeEl = $('#dk-time'), spB = $('#dk-speed');
+    const iPlay = $('.i-play', playB), iPause = $('.i-pause', playB);
+    const vcPlay = $('#vc-play'), vcRes = $('#vc-resume'), voiceCard = $('#voice');
+    const SPEEDS = [1, 1.25, 1.5, .85];
+    let sp = store.get('voice-speed', 1); if (!SPEEDS.includes(sp)) sp = 1;
+    const setSpeed = v => { sp = v; au.playbackRate = v; spB.textContent = String(v).replace('.', ',') + '×'; spB.setAttribute('aria-label', 'Скорость: ' + (v === 1 ? 'обычная' : spB.textContent)); store.set('voice-speed', v); };
+    setSpeed(sp); au.addEventListener('loadedmetadata', () => { au.playbackRate = sp; });
+    spB.addEventListener('click', () => setSpeed(SPEEDS[(SPEEDS.indexOf(sp) + 1) % SPEEDS.length]));
+    let everPlayed = false, dragging = false;
+    const show = () => {
+      const t = au.currentTime, d = DUR();
+      if (!dragging) { seek.value = Math.round(t / d * 1000); }
+      seek.style.setProperty('--p', (seek.value / 10) + '%');
+      timeEl.textContent = (everPlayed || t > 0) ? fmt(t) : fmt(d);
+    };
+    const go = t => { au.currentTime = clamp(t, 0, DUR() - .3); show(); };
+    const play = () => { everPlayed = true; const p = au.play(); if (p && p.catch) p.catch(() => {}); };
+    const dockOn = on => { dock.classList.toggle('off', !on); D.body.classList.toggle('dock-on', on); };
+    playB.addEventListener('click', () => {
+      if (!au.paused) { au.pause(); return; }
+      // начинаем с того места, которое человек сейчас читает, если оно далеко от места в записи
+      const v = visiblePara(), here = paraAt(au.currentTime);
+      if (v >= 0 && (Math.abs(v - here) > 1 || (!everPlayed && au.currentTime < 1 && v > 0))) go(SYNC.PARA_T[v] - .2);
+      if (au.currentTime >= DUR() - .5) go(0);
+      play();
+    });
+    $('#dk-back').addEventListener('click', () => go(au.currentTime - 15));
+    $('#dk-fwd').addEventListener('click', () => go(au.currentTime + 15));
+    seek.addEventListener('input', () => { dragging = true; const t = seek.value / 1000 * DUR(); timeEl.textContent = fmt(t); seek.style.setProperty('--p', (seek.value / 10) + '%'); });
+    seek.addEventListener('change', () => { dragging = false; follow(true); go(seek.value / 1000 * DUR()); });
+    vcPlay.addEventListener('click', () => { follow(true); go(0); play(); });
+    vcRes.addEventListener('click', () => { follow(true); go(+vcRes.dataset.t || 0); play(); });
+    au.addEventListener('play', () => {
+      everPlayed = true; dockOn(true); R.classList.add('listening');
+      iPlay.style.display = 'none'; iPause.style.display = ''; playB.setAttribute('aria-label', 'Пауза'); follow(true);
+      if (!store.get('voice-hint', 0)) { store.set('voice-hint', 1); setTimeout(() => showToast('Нажмите на любое слово в тексте — озвучка продолжится с него.', null, 6000), 1200); }
+    });
+    au.addEventListener('pause', () => { iPlay.style.display = ''; iPause.style.display = 'none'; playB.setAttribute('aria-label', 'Слушать'); tf.hidden = true; store.set('voice', { t: au.currentTime }); });
+    au.addEventListener('waiting', () => dock.classList.add('wait'));
+    au.addEventListener('playing', () => dock.classList.remove('wait'));
+    au.addEventListener('ended', () => { store.set('voice', { t: 0 }); voiceP = null; if (curP >= 0) els[curP].classList.remove('now-reading'); if (curW >= 0) W_EL[curW].classList.remove('w-now'); curP = curW = -1; });
+    au.addEventListener('timeupdate', show); au.addEventListener('seeked', show);
+
+    // продолжить с прошлого места
+    const sv = store.get('voice', null);
+    if (sv && sv.t > 8 && sv.t < DUR0 - 8) {
+      vcRes.textContent = 'Продолжить с ' + fmt(sv.t); vcRes.dataset.t = sv.t; vcRes.hidden = false;
+      au.addEventListener('loadedmetadata', () => { if (!everPlayed && au.currentTime < 1) au.currentTime = sv.t; }, { once: true });
+      au.currentTime = sv.t; timeEl.textContent = fmt(sv.t); seek.value = Math.round(sv.t / DUR0 * 1000); seek.style.setProperty('--p', (seek.value / 10) + '%');
+    }
+    // плеер внизу появляется, когда карточка озвучки ушла с экрана (или голос уже звучит)
+    new IntersectionObserver(es => { for (const e of es) if (!everPlayed) dockOn(!e.isIntersecting && e.boundingClientRect.top < 0); }).observe(voiceCard);
+
+    // экран блокировки телефона: название и кнопки
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Разделяя, создавай', artist: 'Авторская озвучка', album: 'Статьи психолога', artwork: [{ src: 'art/og.jpg', sizes: '1200x630', type: 'image/jpeg' }] });
+        navigator.mediaSession.setActionHandler('seekbackward', () => go(au.currentTime - 15));
+        navigator.mediaSession.setActionHandler('seekforward', () => go(au.currentTime + 15));
+        navigator.mediaSession.setActionHandler('seekto', e => go(e.seekTime));
+      } catch (e) {}
+    }
+
+    // ---- слушать с любого места: нажали на слово или абзац ----
+    const visiblePara = () => { const y = vh * .45; let best = -1; els.forEach((e, k) => { const r = e.getBoundingClientRect(); if (r.top <= y && r.bottom > -vh) best = k; }); return best; };
+    els.forEach((e, k) => e.addEventListener('click', ev => {
+      if (ev.target.closest('a, button, input')) return;
+      const sel = W.getSelection && W.getSelection(); if (sel && String(sel).length > 0) return;
+      const w = ev.target.closest('.w'), wi = w ? W_EL.indexOf(w) : -1;
+      go((wi >= 0 ? W_T[wi] - .12 : SYNC.PARA_T[k] - .1));
+      e.classList.remove('tapped'); void e.offsetWidth; e.classList.add('tapped');
+      follow(true); if (au.paused) play();
+    }));
+
+    // ---- человек листает сам: перестаём тянуть страницу, показываем «Вернуться к озвучке» ----
+    const tf = $('#tofollow');
+    let followOff = false, userT = -1e9, autoY = NaN;
+    function follow(on) { followOff = !on; userT = on ? -1e9 : performance.now(); tf.hidden = true; }
+    const userScroll = () => { userT = performance.now(); if (!au.paused) followOff = true; };
+    ['touchstart', 'touchmove', 'wheel', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (!(e.target.closest && e.target.closest('.dock, .tofollow, .tap-listen .w'))) userScroll(); }, { passive: true }));
+    addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key) && !e.target.closest('.dock')) userScroll(); });
+    addEventListener('scroll', () => { if (!au.paused && !(Math.abs(scrollY - autoY) <= 3)) userScroll(); }, { passive: true });
+    tf.addEventListener('click', () => follow(true));
+
+    // ---- каждый кадр: слово, абзац и прокрутка идут за временем записи ----
+    let curW = -1, curP = -1, saveT = 0, last = performance.now(), yF = NaN;
+    const wordY = i => { const r = W_EL[i].getBoundingClientRect(); return r.top + r.height / 2 + scrollY; };
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min(.1, (now - last) / 1000); last = now;
+      if (!everPlayed) return;
+      const t = au.currentTime;
+      const wi = idxAt(W_T, t);
+      if (wi !== curW) {
+        if (curW >= 0) W_EL[curW].classList.remove('w-now');
+        if (wi >= 0 && t < W_T[wi] + 2.5) W_EL[wi].classList.add('w-now');
+        curW = wi;
+      } else if (wi >= 0 && t > W_T[wi] + 2.5) W_EL[wi].classList.remove('w-now');
+      const pk = wi >= 0 ? W_P[wi] : -1;
+      if (pk !== curP) { if (curP >= 0) els[curP].classList.remove('now-reading'); if (pk >= 0) els[pk].classList.add('now-reading'); curP = pk; }
+      voiceP = (!au.paused && pk >= 0) ? els[pk] : null;
+      // где должна быть страница: между текущим словом и следующим, плавно (через сцены — медленным проездом)
+      if (au.paused || wi < 0) { yF = NaN; tf.hidden = true; return; }
+      const nx = Math.min(wi + 1, W_EL.length - 1);
+      const f = nx > wi ? clamp((t - W_T[wi]) / Math.max(.05, W_T[nx] - W_T[wi])) : 0;
+      const yw = lerp(wordY(wi), wordY(nx), f);
+      const r = W_EL[wi].getBoundingClientRect();
+      if (followOff) {
+        const seen = r.top > 8 && r.bottom < vh - 80;
+        if (seen && performance.now() - userT > 3000) followOff = false;
+        tf.textContent = r.top < 0 ? 'Вернуться к озвучке ↑' : 'Вернуться к озвучке ↓';
+        tf.hidden = seen || !followOff;
+        yF = NaN;
+      }
+      if (!followOff) {
+        tf.hidden = true;
+        const target = clamp(yw - vh * .4, 0, R.scrollHeight - vh);
+        if (isNaN(yF) || Math.abs(target - scrollY) > vh * 1.6) yF = Math.abs(target - scrollY) > vh * 1.6 ? target : scrollY;
+        yF = RM ? target : yF + (target - yF) * (1 - Math.exp(-dt * 2.6));
+        if (Math.abs(yF - scrollY) > .5) { scrollTo(0, yF); autoY = scrollY; }
+      }
+      if (now - saveT > 2000) { saveT = now; store.set('voice', { t }); }
+    }
+    requestAnimationFrame(tick);
+  } else if (au) console.warn('озвучка: абзацев', els.length, 'отметок', SYNC.PARA_T.length);
+}
 
 /* ---------- главный цикл ---------- */
 let prevT = performance.now(), clock = 0;
